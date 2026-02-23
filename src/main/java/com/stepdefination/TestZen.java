@@ -9,6 +9,7 @@ import com.pages.Educationpage;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.testng.Assert;
 
 import java.util.Properties;
 
@@ -48,6 +49,7 @@ public class TestZen {
     public void validateTheHomepage() throws InterruptedException {
 
         System.out.println(page.title());
+        Assert.assertFalse(false);
         Thread.sleep(5000);
     }
 

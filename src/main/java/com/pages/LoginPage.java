@@ -79,6 +79,6 @@ public  void Continent(String continent) {
 
     public void launchURL() {
 
-        page.navigate("https://testzenlabs.ie/general-information-form/");
+        page.navigate("https://upvcquotationgenerator.vercel.app/index.html");
     }
 }
