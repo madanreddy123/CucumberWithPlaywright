@@ -3,8 +3,11 @@ package com.base;
 import com.base.ConfigReader;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.BrowserType.LaunchOptions;
+import io.appium.java_client.windows.WindowsDriver;
+import org.openqa.selenium.remote.DesiredCapabilities;
 import org.testng.Reporter;
 
+import java.net.URL;
 import java.time.Duration;
 import java.util.Properties;
 
@@ -13,6 +16,7 @@ public class DriverManager {
     private Browser browser;
     private BrowserContext context;
     private Page page;
+    private WindowsDriver winDriver;
     private Properties prop;
     private ConfigReader configReader;
 
@@ -27,6 +31,10 @@ public class DriverManager {
 
     public Page getPage() {
         return page;
+    }
+
+    public WindowsDriver getWinDriver() {
+        return winDriver;
     }
 
     public void initializeDriver() {
@@ -61,6 +69,20 @@ public class DriverManager {
         page = context.newPage();
     }
 
+    public void initializeWindowsDriver() {
+        try {
+            DesiredCapabilities cap = new DesiredCapabilities();
+            // App ID for UPVCio
+            cap.setCapability("app", "MadanMohanReddy.UPVCio_p2k8t96p1v4ey!App");
+            cap.setCapability("platformName", "Windows");
+            cap.setCapability("deviceName", "WindowsPC");
+
+            winDriver = new WindowsDriver(new URL("http://127.0.0.1:4723/"), cap);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     public void closeBrowser() {
         if (page != null) {
             page.close();
@@ -73,6 +95,9 @@ public class DriverManager {
         }
         if (playwright != null) {
             playwright.close();
+        }
+        if (winDriver != null) {
+            winDriver.quit();
         }
     }
 
